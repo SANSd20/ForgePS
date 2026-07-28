@@ -1,23 +1,19 @@
-# Load private functions.
-$PrivateFunctions = Get-ChildItem `
+$privateFunctions = Get-ChildItem `
     -Path (Join-Path $PSScriptRoot 'Private') `
     -Filter '*.ps1' `
-    -File `
-    -ErrorAction SilentlyContinue
+    -File
 
-foreach ($Function in $PrivateFunctions) {
-    . $Function.FullName
+foreach ($function in $privateFunctions) {
+    . $function.FullName
 }
 
-# Load and export public functions.
-$PublicFunctions = Get-ChildItem `
+$publicFunctions = Get-ChildItem `
     -Path (Join-Path $PSScriptRoot 'Public') `
     -Filter '*.ps1' `
-    -File `
-    -ErrorAction SilentlyContinue
+    -File
 
-foreach ($Function in $PublicFunctions) {
-    . $Function.FullName
+foreach ($function in $publicFunctions) {
+    . $function.FullName
 }
 
-Export-ModuleMember -Function $PublicFunctions.BaseName
+Export-ModuleMember -Function $publicFunctions.BaseName
