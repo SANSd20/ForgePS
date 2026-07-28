@@ -1,13 +1,14 @@
 BeforeAll {
-    Import-Module "$PSScriptRoot/../../src/ForgePS/ForgePS.psd1" -Force
+    . "$PSScriptRoot/../../src/ForgePS/Private/Test-ForgeGitInstalled.ps1"
 }
 
 Describe 'Test-ForgeGitInstalled' {
 
-    It 'returns an object' {
-
+    It 'returns a result object when Git is available' {
         $result = Test-ForgeGitInstalled
 
         $result | Should -Not -BeNullOrEmpty
+        $result.ExecutablePath | Should -Not -BeNullOrEmpty
+        $result.Version | Should -Not -BeNullOrEmpty
     }
 }
